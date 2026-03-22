@@ -179,6 +179,8 @@ class MainFrame(wx.Frame):
     def _BindEvents(self):
         # General events
         self.Bind(wx.EVT_CLOSE, self.OnClose)
+        self.Bind(wx.EVT_SIZE, self.OnSize)
+        self.Bind(wx.EVT_MOVE, self.OnMove)
         # Menus and toolbar items
         self.Bind(wx.EVT_MENU, self.OnNewClicked, id=wx.ID_NEW)
         self.Bind(wx.EVT_MENU, self.OnOpenClicked, id=wx.ID_OPEN)
@@ -232,6 +234,23 @@ class MainFrame(wx.Frame):
             for index in range(nb):
                 flist.append(self._fileHistory.GetHistoryFile(index))
             self._optMngr.RecentFiles = flist
+        event.Skip()
+    
+    def OnSize(self, event):
+        if not self.IsShown():
+            event.Skip()
+            return
+        self._optMngr.MainWndStartupRect = self.GetRect()
+        event.Skip()
+    
+    def OnMove(self, event):
+        if not self.IsShown():
+            event.Skip()
+            return
+        if self.IsMaximized():
+            self._optMngr.MainWndStartupRect = wx.Rect(wx.DefaultPosition, wx.DefaultSize)
+        else:
+            self._optMngr.MainWndStartupRect = self.GetRect()
         event.Skip()
 
     def OnNewClicked(self, event):
