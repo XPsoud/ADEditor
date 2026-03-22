@@ -707,16 +707,11 @@ class MainFrame(wx.Frame):
     
     def OnAddSegment(self, event):
         """Create a segment between two selected waypoints."""
-        selected_wp = list(self.mapCanvas.GetSelectedWaypoints())
+        selected_wp = self.mapCanvas.GetSelectedWaypointsOrdered()
         if len(selected_wp) != 2:
             return
         
-        # Determine from -> to based on selection order if tracked, 
-        # but here we just take them as they are from the set (unordered).
-        # ideally the user selects start then end, but sets are unordered.
-        # So we just create one way, and the user can swap direction if needed.
-        # Actually, let's try to use the last added to set if we tracked it?
-        # But we don't. So we just pick the first two.
+        # Use the selection order: first selected -> second selected
         from_id, to_id = selected_wp[0], selected_wp[1]
         
         if self._dataMngr.add_route(from_id, to_id):
