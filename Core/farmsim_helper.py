@@ -1,4 +1,5 @@
 import os
+import re
 from xml.etree.ElementTree import ElementTree, Element, SubElement
 import xml.etree.ElementTree as ETree
 import wx
@@ -40,13 +41,95 @@ class FarmSimHelper(object):
         self._fs_data_path = os.path.join(self._fs_base_path, "data")
         # Default user path
         self._fs_user_path = os.path.join(os.path.expanduser("~"), "Documents", "My Games", f"FarmingSimulator20{self._fs_version}")
-        
+
+    def _parse_vdf_paths(self, vdf_path):
+        """
+        Parse Steam's libraryfolders.vdf file and extract all library paths.
+        VDF format is Valve Data Format (proprietary).
+        """
+        paths = []
+        try:
+            with open(vdf_path, 'r', encoding='utf-8') as f:
+                content = f.read()
+                # Use regex to find all "path" values in the VDF file
+                matches = re.findall(r'"path"\s*"([^"]+)"', content)
+                for match in matches:
+                    # Normalize path separators
+                    path = match.replace("\\\\", os.sep).replace("/", os.sep)
+                    if os.path.isdir(path):
+                        paths.append(path)
+                        print(f"✓ Found Steam library: {path}")
+        except Exception as e:
+            print(f"⚠️  Error parsing libraryfolders.vdf: {e}")
+        return paths
+
     def _findFsInstallPath(self):
+        r"""
+        Try to find the Farming Simulator installation path based on the version.
+        Searches in: Steam registry, libraryfolders.vdf, common directories, and environment variables.
         """
-        Try to find the Farming Simulator installation path based on the version
-        """
-        # For now, we just return the known path
-        return f"G:/SteamLibrary/steamapps/common/Farming Simulator {self._fs_version}"
+        version = self._fs_version
+        dir_name = f"Farming Simulator {version}"
+        
+        # 1. Try Steam registry (Windows)
+        try:
+            import winreg
+            try:
+                # Get Steam installation path from registry
+                steam_path = None
+                with winreg.OpenKey(winreg.HKEY_CURRENT_USER, 
+                                   r"Software\Valve\Steam") as key:
+                    steam_path, _ = winreg.QueryValueEx(key, "SteamPath")
+                
+                if steam_path:
+                    # Normalize path
+                    steam_path = steam_path.replace("/", os.sep)
+                    
+                    # Check main steamapps directory
+                    fs_path = os.path.join(steam_path, "steamapps", "common", dir_name)
+                    if os.path.isdir(fs_path):
+                        print(f"✓ Found FS{version} in Steam registry: {fs_path}")
+                        return fs_path
+                    
+                    # Parse libraryfolders.vdf to get all Steam libraries
+                    lib_folders_path = os.path.join(steam_path, "steamapps", "libraryfolders.vdf")
+                    if os.path.exists(lib_folders_path):
+                        lib_paths = self._parse_vdf_paths(lib_folders_path)
+                        for lib_path in lib_paths:
+                            fs_path = os.path.join(lib_path, "steamapps", "common", dir_name)
+                            if os.path.isdir(fs_path):
+                                print(f"✓ Found FS{version} in Steam library: {fs_path}")
+                                return fs_path
+            except Exception as e:
+                print(f"⚠️  Could not read Steam registry: {e}")
+        except ImportError:
+            print("⚠️  winreg module not available (not on Windows?)")
+        
+        # 2. Try common Steam installation paths
+        common_paths = [
+            os.path.join(os.environ.get("ProgramFiles", "C:\\Program Files"), "Steam", "steamapps", "common", dir_name),
+            os.path.join(os.environ.get("ProgramFiles(x86)", "C:\\Program Files (x86)"), "Steam", "steamapps", "common", dir_name),
+            os.path.join("C:\\", "SteamLibrary", "steamapps", "common", dir_name),
+            os.path.join("D:\\", "SteamLibrary", "steamapps", "common", dir_name),
+            os.path.join("E:\\", "SteamLibrary", "steamapps", "common", dir_name),
+        ]
+        
+        for path in common_paths:
+            if os.path.isdir(path):
+                print(f"✓ Found FS{version} at: {path}")
+                return path
+        
+        # 3. Try environment variable if set
+        env_var = f"FS{version}_PATH"
+        if env_var in os.environ:
+            fs_path = os.environ[env_var]
+            if os.path.isdir(fs_path):
+                print(f"✓ Found FS{version} from environment variable {env_var}: {fs_path}")
+                return fs_path
+        
+        # Fallback to default path
+        print(f"⚠️  Could not find FS{version} installation automatically")
+        return f"C:\\Program Files (x86)\\Steam\\steamapps\\common\\Farming Simulator {version}"
     
     def getFsVersion(self):
         """

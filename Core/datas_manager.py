@@ -182,6 +182,69 @@ class DatasManager(object):
         self._record_undo_snapshot(before_snapshot)
         self._set_network_modified()
 
+    def _macroize_path(self, path):
+        r"""
+        Replace absolute paths with macros for better portability.
+        Example: C:\Users\Xavier\Documents\My Games\FarmingSimulator2025\savegame8
+                 -> ${USER_FS25_DIR}\savegame8
+        """
+        if not path:
+            return path
+        
+        try:
+            from .farmsim_helper import FarmSimHelper
+            fs_helper = FarmSimHelper()
+            
+            # Try to replace with USER_FS25_DIR macro
+            user_fs_dir = fs_helper.getFsUserPath()
+            if user_fs_dir and path.lower().startswith(user_fs_dir.lower()):
+                relative = path[len(user_fs_dir):]
+                if relative.startswith(os.sep):
+                    relative = relative[1:]
+                return f"${{USER_FS25_DIR}}{os.sep}{relative}"
+            
+            # Try to replace with FS25_INSTALL_DIR macro
+            install_dir = fs_helper.getFsBasePath()
+            if install_dir and path.lower().startswith(install_dir.lower()):
+                relative = path[len(install_dir):]
+                if relative.startswith(os.sep):
+                    relative = relative[1:]
+                return f"${{FS25_INSTALL_DIR}}{os.sep}{relative}"
+        except Exception as e:
+            print(f"Warning in _macroize_path: {e}")
+        
+        return path
+
+    def _expand_macros(self, path):
+        r"""
+        Replace path macros with actual absolute paths.
+        Example: ${USER_FS25_DIR}\savegame8
+                 -> C:\Users\Xavier\Documents\My Games\FarmingSimulator2025\savegame8
+        """
+        if not path:
+            return path
+        
+        try:
+            from .farmsim_helper import FarmSimHelper
+            fs_helper = FarmSimHelper()
+            
+            # Replace USER_FS25_DIR macro
+            if "${USER_FS25_DIR}" in path:
+                user_fs_dir = fs_helper.getFsUserPath()
+                path = path.replace("${USER_FS25_DIR}", user_fs_dir)
+            
+            # Replace FS25_INSTALL_DIR macro
+            if "${FS25_INSTALL_DIR}" in path:
+                install_dir = fs_helper.getFsBasePath()
+                path = path.replace("${FS25_INSTALL_DIR}", install_dir)
+            
+            # Normalize path separators
+            path = os.path.normpath(path)
+        except Exception as e:
+            print(f"Warning in _expand_macros: {e}")
+        
+        return path
+
     def saveProjectFile(self, filepath):
         """
         Save current project state to a .adproject file (ZIP format with project.xml)
@@ -193,9 +256,9 @@ class DatasManager(object):
                 root.set("version", "1.0")
                 
                 ET.SubElement(root, "projectName").text = self._projectName
-                ET.SubElement(root, "savegamePath").text = self._savegamePath
-                ET.SubElement(root, "mapPath").text = self._mapPath
-                ET.SubElement(root, "adConfigPath").text = self._adConfigPath
+                ET.SubElement(root, "savegamePath").text = self._macroize_path(self._savegamePath)
+                ET.SubElement(root, "mapPath").text = self._macroize_path(self._mapPath)
+                ET.SubElement(root, "adConfigPath").text = self._macroize_path(self._adConfigPath)
                 
                 xml_str = ET.tostring(root, encoding='utf-8', method='xml')
                 zf.writestr("project.xml", xml_str)
@@ -256,9 +319,9 @@ class DatasManager(object):
                 root = ET.fromstring(xml_data)
                 
                 self._projectName = root.find("projectName").text if root.find("projectName") is not None else "Unknown"
-                self._savegamePath = root.find("savegamePath").text if root.find("savegamePath") is not None else ""
-                self._mapPath = root.find("mapPath").text if root.find("mapPath") is not None else ""
-                self._adConfigPath = root.find("adConfigPath").text if root.find("adConfigPath") is not None else ""
+                self._savegamePath = self._expand_macros(root.find("savegamePath").text if root.find("savegamePath") is not None else "")
+                self._mapPath = self._expand_macros(root.find("mapPath").text if root.find("mapPath") is not None else "")
+                self._adConfigPath = self._expand_macros(root.find("adConfigPath").text if root.find("adConfigPath") is not None else "")
                 
                 # 2. Load images
                 self._mapImages = {"overview": None, "heightmap": None}
