@@ -40,7 +40,7 @@ class FarmSimHelper(object):
         # Default data path
         self._fs_data_path = os.path.join(self._fs_base_path, "data")
         # Default user path
-        self._fs_user_path = os.path.join(os.path.expanduser("~"), "Documents", "My Games", f"FarmingSimulator20{self._fs_version}")
+        self._fs_user_path = os.path.join(wx.StandardPaths.Get().GetDocumentsDir(), "My Games", f"FarmingSimulator20{self._fs_version}")
 
     def _parse_vdf_paths(self, vdf_path):
         """
