@@ -1,3 +1,4 @@
+from logging import log
 import os
 import re
 from xml.etree.ElementTree import ElementTree, Element, SubElement
@@ -18,6 +19,7 @@ class FarmSimHelper(object):
     _fs_base_path = ""
     _fs_data_path = ""
     _fs_user_path = ""
+    _fs_mods_path = ""
 
     def __new__(cls, version=25):
         if cls._instance is None:
@@ -41,7 +43,37 @@ class FarmSimHelper(object):
         self._fs_data_path = os.path.join(self._fs_base_path, "data")
         # Default user path
         self._fs_user_path = os.path.join(wx.StandardPaths.Get().GetDocumentsDir(), "My Games", f"FarmingSimulator20{self._fs_version}")
+        # Check for custom mod path in gameSettings.xml
+        gameSettingsxml_path = os.path.join(self._fs_user_path, "gameSettings.xml")
 
+        if not os.path.exists(gameSettingsxml_path):
+            print("Error: gameSettings.xml not found")
+            self._fs_mods_path = os.path.join(self._fs_user_path, "mods")
+            return
+
+        try:
+            gameSettingstree = ETree.parse(gameSettingsxml_path)
+            gameSettingsroot = gameSettingstree.getroot()
+
+            # Extract if mod folder override is active and extract the directory if so
+            mod_folder_override = gameSettingsroot.find(".//modsDirectoryOverride").get(
+                "active"
+            )
+            mod_folder_location = gameSettingsroot.find(".//modsDirectoryOverride").get(
+                "directory"
+            )
+            if mod_folder_override == "false":
+                print("Info: Mod Folder Override is False")
+                self._fs_mods_path = os.path.join(self._fs_user_path, "mods")
+                return
+
+            self._fs_mods_path = mod_folder_location
+
+        except Exception as e:
+            print(f"Error parsing XML: {e}")
+            self._fs_mods_path = os.path.join(self._fs_user_path, "mods")
+            return
+        
     def _parse_vdf_paths(self, vdf_path):
         """
         Parse Steam's libraryfolders.vdf file and extract all library paths.
@@ -347,7 +379,11 @@ class FarmSimHelper(object):
                 log(_("Error: <mapId> tag not found in XML"))
                 return None
                 
-            map_id = map_id_node.text
+            map_id = (map_id_node.text or "").strip()
+            if not map_id:
+                log(_("Error: <mapId> is empty in XML"))
+                return None
+
             map_title = root.find(".//settings/mapTitle").text if root.find(".//settings/mapTitle") is not None else "Unknown Map"
             
             log(_("Found Map ID:") + f" {map_id}")
@@ -385,32 +421,35 @@ class FarmSimHelper(object):
         Returns:
             Tuple (path, is_zip) or (None, False)
         """
+        install_path = self.getFsBasePath()
         # Case 1: Base game map (e.g., "MapEU")
         # Check in game install directory / data / maps
-        if "." not in map_id:
-            install_path = self.getFsBasePath()
-            candidate = os.path.join(install_path, "data", "maps", map_id)
-            if os.path.isdir(candidate):
-                return candidate, False
-            
-            # Some base maps might be named differently in folder structure, 
-            # but usually mapId matches folder name for base maps or it's standardized.
-            # Let's try direct match first.
+        if "." not in map_id and install_path:
+            base_maps_root = os.path.join(install_path, "data", "maps")
+
+            candidates = [
+                os.path.join(base_maps_root, map_id),
+                (
+                    os.path.join(base_maps_root, map_id[0].lower() + map_id[1:])
+                    if map_id
+                    else None
+                ),
+            ]
+            for candidate in candidates:
+                if candidate and os.path.isdir(candidate):
+                    return candidate, False
         
         # Case 2: Mod map (e.g., "FS25_Name.MapClass") -> FS25_Name.zip
         # The zip name is usually the first part before the dot
         mod_zip_name = map_id.split('.')[0]
         
-        user_path = self.getFsUserPath()
-        mods_path = os.path.join(user_path, "mods")
-        
         # Check for ZIP file
-        zip_candidate = os.path.join(mods_path, f"{mod_zip_name}.zip")
+        zip_candidate = os.path.join(self._fs_mods_path, f"{mod_zip_name}.zip")
         if os.path.isfile(zip_candidate):
             return zip_candidate, True
             
         # Check for unpacked mod folder
-        folder_candidate = os.path.join(mods_path, mod_zip_name)
+        folder_candidate = os.path.join(self._fs_mods_path, mod_zip_name)
         if os.path.isdir(folder_candidate):
             return folder_candidate, False
             
@@ -469,7 +508,7 @@ class FarmSimHelper(object):
                     if overview_data: break
                 
                 # Search for heightmap
-                candidates = ["infoLayer_dem.png", "dem.png", "heightmap.png"]
+                candidates = ["infolayer_dem.png", "dem.png", "heightmap.png"]
                 for candidate in candidates:
                     for root, dirs, files in os.walk(map_path):
                         for file in files:
