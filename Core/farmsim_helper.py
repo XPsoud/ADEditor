@@ -58,20 +58,15 @@ class FarmSimHelper(object):
                     path = match.replace("\\\\", os.sep).replace("/", os.sep)
                     if os.path.isdir(path):
                         paths.append(path)
-                        print(f"✓ Found Steam library: {path}")
+                        # print(f"✓ Found Steam library: {path}")
         except Exception as e:
             print(f"⚠️  Error parsing libraryfolders.vdf: {e}")
         return paths
-
-    def _findFsInstallPath(self):
-        r"""
-        Try to find the Farming Simulator installation path based on the version.
-        Searches in: Steam registry, libraryfolders.vdf, common directories, and environment variables.
-        """
+    
+    def _findFsInSteamLibraries(self):
         version = self._fs_version
-        dir_name = f"Farming Simulator {version}"
-        
-        # 1. Try Steam registry (Windows)
+        dir_names = [f"Farming Simulator {version}", f"FarmingSimulator{version}"]
+
         try:
             import winreg
             try:
@@ -86,44 +81,198 @@ class FarmSimHelper(object):
                     steam_path = steam_path.replace("/", os.sep)
                     
                     # Check main steamapps directory
-                    fs_path = os.path.join(steam_path, "steamapps", "common", dir_name)
-                    if os.path.isdir(fs_path):
-                        print(f"✓ Found FS{version} in Steam registry: {fs_path}")
-                        return fs_path
+                    for dir_name in dir_names:
+                        fs_path = os.path.join(steam_path, "steamapps", "common", dir_name)
+                        if self._isValidFsInstall(fs_path):
+                            print(f"✓ Found FS{version} in Steam registry: {fs_path}")
+                            return fs_path
                     
                     # Parse libraryfolders.vdf to get all Steam libraries
                     lib_folders_path = os.path.join(steam_path, "steamapps", "libraryfolders.vdf")
                     if os.path.exists(lib_folders_path):
                         lib_paths = self._parse_vdf_paths(lib_folders_path)
                         for lib_path in lib_paths:
-                            fs_path = os.path.join(lib_path, "steamapps", "common", dir_name)
-                            if os.path.isdir(fs_path):
-                                print(f"✓ Found FS{version} in Steam library: {fs_path}")
-                                return fs_path
+                            for dir_name in dir_names:
+                                fs_path = os.path.join(lib_path, "steamapps", "common", dir_name)
+                                if self._isValidFsInstall(fs_path):
+                                    print(f"✓ Found FS{version} in Steam library: {fs_path}")
+                                    return fs_path
             except Exception as e:
                 print(f"⚠️  Could not read Steam registry: {e}")
         except ImportError:
             print("⚠️  winreg module not available (not on Windows?)")
-        
-        # 2. Try common Steam installation paths
-        common_paths = [
-            os.path.join(os.environ.get("ProgramFiles", "C:\\Program Files"), "Steam", "steamapps", "common", dir_name),
-            os.path.join(os.environ.get("ProgramFiles(x86)", "C:\\Program Files (x86)"), "Steam", "steamapps", "common", dir_name),
-            os.path.join("C:\\", "SteamLibrary", "steamapps", "common", dir_name),
-            os.path.join("D:\\", "SteamLibrary", "steamapps", "common", dir_name),
-            os.path.join("E:\\", "SteamLibrary", "steamapps", "common", dir_name),
-        ]
-        
-        for path in common_paths:
-            if os.path.isdir(path):
-                print(f"✓ Found FS{version} at: {path}")
+    
+    def _findFsInUninstallRegKeys(self):
+        """
+        Search Windows uninstall registry keys for Farming Simulator install locations.
+        """
+        candidates = []
+        try:
+            import winreg
+            uninstall_roots = [
+                (
+                    winreg.HKEY_LOCAL_MACHINE,
+                    r"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall",
+                ),
+                (
+                    winreg.HKEY_LOCAL_MACHINE,
+                    r"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall",
+                ),
+                (
+                    winreg.HKEY_CURRENT_USER,
+                    r"Software\Microsoft\Windows\CurrentVersion\Uninstall",
+                ),
+            ]
+            target_names = [
+                f"Farming Simulator {self._fs_version}",
+                f"FarmingSimulator{self._fs_version}",
+                f"Farming Simulator 20{self._fs_version}",
+                f"FarmingSimulator20{self._fs_version}",
+            ]
+
+            for hive, uninstall_root in uninstall_roots:
+                try:
+                    with winreg.OpenKey(hive, uninstall_root) as root_key:
+                        subkey_count = winreg.QueryInfoKey(root_key)[0]
+
+                        for i in range(subkey_count):
+                            try:
+                                subkey_name = winreg.EnumKey(root_key, i)
+                                with winreg.OpenKey(root_key, subkey_name) as subkey:
+                                    display_name = None
+                                    install_location = None
+                                    uninstall_string = None
+
+                                    try:
+                                        display_name, _ = winreg.QueryValueEx(
+                                            subkey, "DisplayName"
+                                        )
+                                    except OSError:
+                                        pass
+
+                                    try:
+                                        install_location, _ = winreg.QueryValueEx(
+                                            subkey, "InstallLocation"
+                                        )
+                                    except OSError:
+                                        pass
+
+                                    try:
+                                        uninstall_string, _ = winreg.QueryValueEx(
+                                            subkey, "UninstallString"
+                                        )
+                                    except OSError:
+                                        pass
+
+                                    if display_name and any(
+                                        name.lower() in display_name.lower()
+                                        for name in target_names
+                                    ):
+                                        if install_location and os.path.isdir(
+                                            install_location
+                                        ):
+                                            candidates.append(
+                                                os.path.normpath(install_location)
+                                            )
+                                            continue
+
+                                        # Sometimes only uninstall path exists; derive folder from it
+                                        if uninstall_string:
+                                            cleaned = uninstall_string.strip().strip('"')
+                                            folder = os.path.dirname(cleaned)
+                                            if os.path.isdir(folder):
+                                                candidates.append(os.path.normpath(folder))
+                            except OSError:
+                                continue
+                except OSError:
+                    continue
+        except ImportError:
+            print("⚠️  winreg module not available (not on Windows?)")
+
+        for path in candidates:
+            if self._isValidFsInstall(path):
+                print(f"✓ Found FS{self._fs_version} in uninstall registry: {path}")
                 return path
+    
+    def _findFsInCommonLocations(self):
+        version = self._fs_version
+        dir_names = [
+            f"Farming Simulator {version}",
+            f"FarmingSimulator{version}",
+            f"Farming Simulator 20{version}",
+            f"FarmingSimulator20{version}",
+            f"FS{version}"
+        ]
+
+        locations = []
+        loc = os.environ.get("ProgramFiles", "C:\\Program Files")
+        if os.path.isdir(loc):
+            locations.append(loc)
+        
+        if "ProgramFiles(x86)" in os.environ:
+            loc = os.environ.get("ProgramFiles(x86)", "C:\\Program Files (x86)")
+            if os.path.isdir(loc):
+                locations.append(loc)
+        
+        for i in range(5):
+            locations.append(chr(ord('C')+i) + ":")
+            locations.append(chr(ord('C')+i) + ":\\Games")
+
+        common_paths = []
+        for loc in locations:
+            for dir_name in dir_names:
+                common_paths.append(os.path.join(loc, dir_name))
+
+        for path in common_paths:
+            if self._isValidFsInstall(path):
+                print(f"✓ Found FS{version} in common location: {path}")
+                return path
+    
+    def _isValidFsInstall(self, path):
+        """
+        Check whether a path looks like a valid Farming Simulator install.
+        """
+        if not path or not os.path.isdir(path):
+            return False
+
+        possible_exes = [
+            f"FarmingSimulator20{self._fs_version}.exe",
+            f"FarmingSimulator{self._fs_version}.exe",
+        ]
+
+        has_exe = any(os.path.isfile(os.path.join(path, exe)) for exe in possible_exes)
+        has_data = os.path.isdir(os.path.join(path, "data"))
+        has_maps = os.path.isdir(os.path.join(path, "data", "maps"))
+
+        return has_exe and has_data and has_maps
+
+    def _findFsInstallPath(self):
+        """
+        Try to find the Farming Simulator installation path based on the version.
+        """
+        version = self._fs_version
+        dir_name = f"Farming Simulator {version}"
+
+        # 1. Try Steam registry and libraryfolders.vdf
+        fs_path = self._findFsInSteamLibraries()
+        if fs_path:
+            return fs_path
+        
+        # 2. Try windows registry uninstall keys
+        fs_path = self._findFsInUninstallRegKeys()
+        if fs_path:
+            return fs_path
+        
+        # 3. Try common standalone install folders
+        fs_path = self._findFsInCommonLocations()
+        if fs_path:
+            return fs_path
         
         # 3. Try environment variable if set
         env_var = f"FS{version}_PATH"
         if env_var in os.environ:
             fs_path = os.environ[env_var]
-            if os.path.isdir(fs_path):
+            if self._isValidFsInstall(fs_path):
                 print(f"✓ Found FS{version} from environment variable {env_var}: {fs_path}")
                 return fs_path
         
