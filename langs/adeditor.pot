@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-25 18:30+0100\n"
+"POT-Creation-Date: 2026-03-25 19:24+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -338,6 +338,18 @@ msgstr ""
 
 #: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:59
 msgid "Keep the interface language in English (restart needed)"
+msgstr ""
+
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:70
+msgid "Farming Simulator:"
+msgstr ""
+
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:72
+msgid "Game's install main folder:"
+msgstr ""
+
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:80
+msgid "Mods folder:"
 msgstr ""
 
 #: G:\Dev\_Python\ADEditor\Gui\main_frame.py:115

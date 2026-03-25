@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ADEditor software\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-25 18:30+0100\n"
-"PO-Revision-Date: 2026-03-25 18:33+0100\n"
+"POT-Creation-Date: 2026-03-25 19:24+0100\n"
+"PO-Revision-Date: 2026-03-25 19:25+0100\n"
 "Last-Translator: Xaviou <x.psoud@gmail.com>\n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -355,6 +355,18 @@ msgstr "N'autoriser qu'une seule instance de l'application"
 #: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:59
 msgid "Keep the interface language in English (restart needed)"
 msgstr "Conserver l'interface en anglais (redémarrage nécessaire)"
+
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:70
+msgid "Farming Simulator:"
+msgstr "Farming Simulator :"
+
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:72
+msgid "Game's install main folder:"
+msgstr "Dossier principal d'installation du jeu :"
+
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:80
+msgid "Mods folder:"
+msgstr "Dossier des mods :"
 
 #: G:\Dev\_Python\ADEditor\Gui\main_frame.py:115
 msgid "Export to FS Savegame"

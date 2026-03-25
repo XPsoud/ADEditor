@@ -64,6 +64,8 @@ class SettingsManager(object):
     _sSettingsPath = ""
     # Other settings vars
     _lstRecentsFiles = []
+    _sFsInstallPath = ""
+    _sFsModsFolder = ""
 
     def __new__(cls):
         if cls._instance is None:
@@ -86,19 +88,19 @@ class SettingsManager(object):
         else:
             # Otherwise, we use the standard folder for this type of file.
             self._sSettingsPath = wx.StandardPaths.Get().GetUserDataDir()
-        
+
     def _isModified(self):
         return self._bModified
 
     def SetModified(self):
         self._bModified = True
-    
+
     def _getMainWndStartupPos(self):
         if self._iStartPos == wx.ALIGN_NOT:
             return self._iStartPos, self._ptStartPos
 
         return self._iStartPos, None
-    
+
     def _setMainWndStartupPos(self, mode, pos=None):
         if mode != self._iStartPos:
             self._iStartPos = mode
@@ -107,27 +109,27 @@ class SettingsManager(object):
             if pos != self._ptStartPos:
                 self._ptStartPos = pos
                 self._bModified = True
-    
+
     def _getMainWndStartupRect(self):
         return wx.Rect(self._ptStartPos, self._szStartSize)
-    
+
     def _setMainWndStartupRect(self, rect):
         if not rect == wx.Rect(self._ptStartPos, self._szStartSize):
             self._ptStartPos = rect.GetPosition()
             self._szStartSize = rect.GetSize()
             self._bModified = True
-    
+
     def _getMainWndStartupSize(self):
         return self._szStartSize
-    
+
     def _setMainWndStartupSize(self, size):
         if size != self._szStartSize:
             self._szStartSize = size
             self._bModified = True
-    
+
     def _getMainWndMinSize(self):
         return Main_Frame_Min_Size
-    
+
     def _getMultipleInstancesAllowed(self):
         return self._bSingleInstanceOnly is False
 
@@ -135,7 +137,7 @@ class SettingsManager(object):
         if self._bSingleInstanceOnly == value:
             self._bSingleInstanceOnly = not value
             self._bModified = True
-    
+
     def _setProhibitI18N(self, value):
         if not self._bProhibI18N == value:
             self._bProhibI18N = value
@@ -143,10 +145,10 @@ class SettingsManager(object):
 
     def _getProhibitI18N(self):
         return self._bProhibI18N
-    
+
     def _getRecentFilesList(self):
         return self._lstRecentsFiles
-    
+
     def _setRecentFilesList(self, list):
         if not len(list) == len(self._lstRecentsFiles):
             self._lstRecentsFiles = list.copy()
@@ -163,7 +165,23 @@ class SettingsManager(object):
             if changed:
                 self._lstRecentsFiles = list.copy()
                 self._bModified = True
-    
+
+    def _getFsInstallPath(self):
+        return self._sFsInstallPath
+
+    def _setFsInstallPath(self, path):
+        if not path == self._sFsInstallPath:
+            self._sFsInstallPath = path
+            self._bModified = True
+
+    def _getFsModsFolder(self):
+        return self._sFsModsFolder
+
+    def _setFsModsFolder(self, path):
+        if not path == self._sFsModsFolder:
+            self._sFsModsFolder = path
+            self._bModified = True
+
     def _parseXmlNode(self, rootNode):
         # Read each xml entry
         for childNode in rootNode:
@@ -185,6 +203,10 @@ class SettingsManager(object):
                 for entry in childNode:
                     if entry.tag == "Entry":
                         self._lstRecentsFiles.append(entry.text)
+            elif nodeName == "FsInstallPath":
+                self._sFsInstallPath = childNode.text
+            elif nodeName == "FsModsFolder":
+                self._sFsModsFolder = childNode.text
 
     def _createXmlNode(self):
         # Create the root node of the xml tree
@@ -207,20 +229,30 @@ class SettingsManager(object):
             node.text = "Not-Allowed"
         else:
             node.text = "Allowed"
-        
+
         # Translation of the interface
         node = SubElement(rootNode, "Translation")
         if self._bProhibI18N:
             node.set("Allowed", "No")
         else:
             node.set("Allowed", "Yes")
-        
+
         # Recents files list (if any)
         if len(self._lstRecentsFiles):
             node = SubElement(rootNode, "RecentFiles")
             for f in self._lstRecentsFiles:
                 subnode = SubElement(node, "Entry")
                 subnode.text = f
+
+        # FS install path (if defined)
+        if len(self._sFsInstallPath):
+            node = SubElement(rootNode, "FsInstallPath")
+            node.text = self._sFsInstallPath
+
+        # FS mods folder (if defined)
+        if len(self._sFsModsFolder):
+            node = SubElement(rootNode, "FsModsFolder")
+            node.text = self._sFsModsFolder
 
         return rootNode
 
@@ -267,3 +299,5 @@ class SettingsManager(object):
     MultipleInstancesAllowed = property(_getMultipleInstancesAllowed, _setMultipleInstancesAllowed)
     ProhibitI18N = property(_getProhibitI18N, _setProhibitI18N)
     RecentFiles = property(_getRecentFilesList, _setRecentFilesList)
+    FsInstallPath = property(_getFsInstallPath, _setFsInstallPath)
+    FsModsFolder = property(_getFsModsFolder, _setFsModsFolder)

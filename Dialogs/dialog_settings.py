@@ -17,7 +17,7 @@ class SettingsDialog(wx.Dialog):
 
         nBook = wx.Notebook(self, -1)
 
-        # Onglet "Général"
+        # "General" tab
         page = wx.Panel(nBook, wx.ID_STATIC)
         pageszr = wx.BoxSizer(wx.VERTICAL)
 
@@ -63,6 +63,30 @@ class SettingsDialog(wx.Dialog):
         page.SetSizer(pageszr)
         nBook.AddPage(page, _("General"))
 
+        # "Advanced" tab
+        page = wx.Panel(nBook, wx.ID_STATIC)
+        pageszr = wx.BoxSizer(wx.VERTICAL)
+
+        box = wx.StaticBoxSizer(wx.VERTICAL, page, _("Farming Simulator:"))
+        stbox = box.GetStaticBox()
+        label = wx.StaticText(stbox, wx.ID_STATIC, _("Game's install main folder:"))
+        box.Add(label, 0, wx.LEFT|wx.RIGHT|wx.TOP, 5)
+        lnszr = wx.BoxSizer(wx.HORIZONTAL)
+        self.txtGameFolder = wx.TextCtrl(stbox, style=wx.TE_READONLY)
+        lnszr.Add(self.txtGameFolder, 1, wx.ALL|wx.ALIGN_CENTER_VERTICAL, 0)
+        self.btnBrwseGame = wx.Button(stbox, id=wx.ID_ANY, label=_("..."), style=wx.BU_EXACTFIT)
+        lnszr.Add(self.btnBrwseGame, 0, wx.LEFT|wx.ALIGN_CENTER_VERTICAL, 5)
+        box.Add(lnszr, 0, wx.ALL|wx.EXPAND, 0)
+        label = wx.StaticText(stbox, wx.ID_STATIC, _("Mods folder:"))
+        box.Add(label, 0, wx.LEFT|wx.RIGHT|wx.TOP, 5)
+        self.txtModsFolder = wx.TextCtrl(stbox, style=wx.TE_READONLY)
+        box.Add(self.txtModsFolder, 0, wx.LEFT|wx.RIGHT|wx.BOTTOM|wx.EXPAND, 5)
+
+        pageszr.Add(box, 0, wx.ALL|wx.EXPAND, 5)
+
+        page.SetSizer(pageszr)
+        nBook.AddPage(page, _("Advanced"))
+
         szrMain.Add(nBook, 1, wx.ALL|wx.EXPAND, 0)
 
         btnSizer = self.CreateSeparatedButtonSizer(wx.OK|wx.CANCEL|wx.APPLY)
@@ -77,6 +101,7 @@ class SettingsDialog(wx.Dialog):
     def _connectEvents(self):
         self.Bind(wx.EVT_BUTTON, self.OnBtnOkClicked, id=wx.ID_OK)
         self.Bind(wx.EVT_BUTTON, self.OnBtnApplyClicked, id=wx.ID_APPLY)
+        self.Bind(wx.EVT_BUTTON, self.OnBrowseGameFolderClicked, id=self.btnBrwseGame.GetId())
         for item in self.optStartType:
             item.Bind(wx.EVT_RADIOBUTTON, self.OnStartupPosTypeChanged)
         self.Bind(wx.EVT_CHECKBOX, self.OnSomethingHasChanged)
@@ -113,6 +138,9 @@ class SettingsDialog(wx.Dialog):
         self.chkSingleInstance.SetValue(s.MultipleInstancesAllowed is False)
         self.chkKeepLang.SetValue(s.ProhibitI18N)
 
+        self.txtGameFolder.ChangeValue(s.FsInstallPath)
+        self.txtModsFolder.ChangeValue(s.FsModsFolder)
+
         self.btnApply.Disable()
 
     def _applySettings(self):
@@ -147,6 +175,8 @@ class SettingsDialog(wx.Dialog):
 
         s.MultipleInstancesAllowed = self.chkSingleInstance.IsChecked() is False
         s.ProhibitI18N = self.chkKeepLang.IsChecked()
+        s.FsInstallPath = self.txtGameFolder.GetValue()
+        s.FsModsFolder = self.txtModsFolder.GetValue()
 
         self.btnApply.Disable()
 
@@ -163,6 +193,9 @@ class SettingsDialog(wx.Dialog):
         for item in self.optDefPos:
             item.Enable(bEnable)
         self.OnSomethingHasChanged(evt)
+
+    def OnBrowseGameFolderClicked(self, evt):
+        pass
 
     def OnSomethingHasChanged(self, evt):
         self.btnApply.Enable()
