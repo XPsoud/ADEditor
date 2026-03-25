@@ -7,6 +7,7 @@ import zipfile
 import wx
 
 from .network_data import RoadNetwork, Waypoint
+from .settings_manager import SettingsManager
 
 _ = wx.GetTranslation
 
@@ -194,6 +195,7 @@ class DatasManager(object):
         try:
             from .farmsim_helper import FarmSimHelper
             fs_helper = FarmSimHelper()
+            settings = SettingsManager()
             
             # Try to replace with USER_FS25_DIR macro
             user_fs_dir = fs_helper.getFsUserPath()
@@ -204,7 +206,7 @@ class DatasManager(object):
                 return f"${{USER_FS25_DIR}}{os.sep}{relative}"
             
             # Try to replace with FS25_INSTALL_DIR macro
-            install_dir = fs_helper.getFsBasePath()
+            install_dir = settings.FsInstallPath or fs_helper.getFsBasePath()
             if install_dir and path.lower().startswith(install_dir.lower()):
                 relative = path[len(install_dir):]
                 if relative.startswith(os.sep):
@@ -227,6 +229,7 @@ class DatasManager(object):
         try:
             from .farmsim_helper import FarmSimHelper
             fs_helper = FarmSimHelper()
+            settings = SettingsManager()
             
             # Replace USER_FS25_DIR macro
             if "${USER_FS25_DIR}" in path:
@@ -235,7 +238,7 @@ class DatasManager(object):
             
             # Replace FS25_INSTALL_DIR macro
             if "${FS25_INSTALL_DIR}" in path:
-                install_dir = fs_helper.getFsBasePath()
+                install_dir = settings.FsInstallPath or fs_helper.getFsBasePath()
                 path = path.replace("${FS25_INSTALL_DIR}", install_dir)
             
             # Normalize path separators

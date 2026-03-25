@@ -8,6 +8,7 @@ import tempfile
 from xml.etree.ElementTree import ElementTree, Element, SubElement
 import xml.etree.ElementTree as ETree
 from Core.dds_reader import DDSReader
+from Core.settings_manager import SettingsManager
 import wx
 
 _ = wx.GetTranslation
@@ -42,42 +43,83 @@ class FarmSimHelper(object):
         """
         # Farming Simulator version
         self._fs_version = version
-        # Default install directory based on version
-        self._fs_base_path = self._findFsInstallPath()
-        # Default data path
-        self._fs_data_path = os.path.join(self._fs_base_path, "data")
-        # Default user path
         self._fs_user_path = os.path.join(wx.StandardPaths.Get().GetDocumentsDir(), "My Games", f"FarmingSimulator20{self._fs_version}")
-        # Check for custom mod path in gameSettings.xml
+        self.refreshPathsFromSettings(auto_detect_install=False)
+
+    def _buildFsDataPath(self, install_path):
+        if install_path:
+            return os.path.join(install_path, "data")
+        return ""
+
+    def _findFsModsPath(self):
+        default_mods_path = os.path.join(self._fs_user_path, "mods")
         gameSettingsxml_path = os.path.join(self._fs_user_path, "gameSettings.xml")
 
         if not os.path.exists(gameSettingsxml_path):
             print("Error: gameSettings.xml not found")
-            self._fs_mods_path = os.path.join(self._fs_user_path, "mods")
-            return
+            return default_mods_path
 
         try:
             gameSettingstree = ETree.parse(gameSettingsxml_path)
             gameSettingsroot = gameSettingstree.getroot()
 
-            # Extract if mod folder override is active and extract the directory if so
-            mod_folder_override = gameSettingsroot.find(".//modsDirectoryOverride").get(
-                "active"
-            )
-            mod_folder_location = gameSettingsroot.find(".//modsDirectoryOverride").get(
-                "directory"
-            )
-            if mod_folder_override == "false":
-                print("Info: Mod Folder Override is False")
-                self._fs_mods_path = os.path.join(self._fs_user_path, "mods")
-                return
+            mods_override_node = gameSettingsroot.find(".//modsDirectoryOverride")
+            if mods_override_node is None:
+                return default_mods_path
 
-            self._fs_mods_path = mod_folder_location
+            mod_folder_override = mods_override_node.get("active", "false")
+            mod_folder_location = mods_override_node.get("directory", "")
+            if mod_folder_override == "false" or not mod_folder_location:
+                print("Info: Mod Folder Override is False")
+                return default_mods_path
+
+            return mod_folder_location
 
         except Exception as e:
             print(f"Error parsing XML: {e}")
-            self._fs_mods_path = os.path.join(self._fs_user_path, "mods")
-            return
+            return default_mods_path
+
+    def refreshPathsFromSettings(self, auto_detect_install=False):
+        settings = SettingsManager()
+        install_path = settings.FsInstallPath or ""
+        mods_path = settings.FsModsFolder or ""
+
+        if install_path and not self._isValidFsInstall(install_path):
+            install_path = ""
+
+        if not install_path and auto_detect_install:
+            install_path = self._findFsInstallPath()
+            if install_path and self._isValidFsInstall(install_path):
+                settings.FsInstallPath = install_path
+
+        if not mods_path:
+            mods_path = self._findFsModsPath()
+            if mods_path:
+                settings.FsModsFolder = mods_path
+
+        self.setPaths(install_path, mods_path)
+        return self._isValidFsInstall(self._fs_base_path)
+
+    def setPaths(self, install_path=None, mods_path=None):
+        self._fs_base_path = install_path or ""
+        self._fs_data_path = self._buildFsDataPath(self._fs_base_path)
+        self._fs_mods_path = mods_path or ""
+
+    def setInstallPath(self, install_path, mods_path=None, update_settings=False):
+        if not install_path or not self._isValidFsInstall(install_path):
+            return False
+
+        if mods_path is None:
+            mods_path = self._fs_mods_path or self._findFsModsPath()
+
+        self.setPaths(install_path, mods_path)
+
+        if update_settings:
+            settings = SettingsManager()
+            settings.FsInstallPath = self._fs_base_path
+            settings.FsModsFolder = self._fs_mods_path
+
+        return True
 
     def _parse_vdf_paths(self, vdf_path):
         """
@@ -313,9 +355,8 @@ class FarmSimHelper(object):
                 print(f"✓ Found FS{version} from environment variable {env_var}: {fs_path}")
                 return fs_path
 
-        # Fallback to default path
         print(f"⚠️  Could not find FS{version} installation automatically")
-        return f"C:\\Program Files (x86)\\Steam\\steamapps\\common\\Farming Simulator {version}"
+        return ""
 
     def getFsVersion(self):
         """
@@ -340,6 +381,12 @@ class FarmSimHelper(object):
         Return the Farming Simulator user path
         """
         return self._fs_user_path
+
+    def getFsModsPath(self):
+        """
+        Return the Farming Simulator mods path
+        """
+        return self._fs_mods_path
 
     def isFS_Savegame(self, path):
         """

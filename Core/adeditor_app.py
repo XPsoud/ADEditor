@@ -1,7 +1,9 @@
 import os
 import wx
-from Core import SettingsManager, AppVersion
+from Core import SettingsManager, AppVersion, FarmSimHelper
 from Gui import MainFrame
+
+_ = wx.GetTranslation
 
 class ADEditorApp(wx.App):
 
@@ -29,6 +31,8 @@ class ADEditorApp(wx.App):
             self.InitLanguage()
             sLngSHort = self._locale.GetCanonicalName()[0:2]
 
+        self._initializeFsPathsAtStartup()
+
         frm = MainFrame()
 
         self.hlpProvider = wx.HelpControllerHelpProvider()
@@ -41,12 +45,13 @@ class ADEditorApp(wx.App):
         sHelpFile = os.path.join("./langs",  f"Help-ADEditor-{sLngSHort}.zip")
         if not os.path.isfile(sHelpFile):
             sHelpFile = os.path.join("./langs",  f"Help-ADEditor-en.zip")
-        
+
         if not frm._hlpController.Initialize(sHelpFile):
             print(f"Warning: Unable to initialize help with {sHelpFile}")
 
         self.SetTopWindow(frm)
         frm.Show()
+        wx.CallAfter(self._showStartupFsInfoIfNeeded, frm)
 
         return True
 
@@ -58,7 +63,7 @@ class ADEditorApp(wx.App):
 
         print("Exiting from a wxPython application")
         return wx.App.OnExit(self)
-    
+
     def InitLanguage(self):
         wx.Locale.AddCatalogLookupPathPrefix("./langs")
         self._locale = wx.Locale()
@@ -67,3 +72,32 @@ class ADEditorApp(wx.App):
             self._locale.AddCatalog("adeditor")
         else:
             print("Unable to initialize language to " + self._locale.GetCanonicalName())
+
+    def _initializeFsPathsAtStartup(self):
+        settings = SettingsManager()
+        self._fsInstallDetectedAtStartup = False
+        self._fsInstallStillMissingAtStartup = False
+
+        helper = FarmSimHelper(25)
+        if helper.refreshPathsFromSettings(auto_detect_install=False):
+            return
+
+        if helper.refreshPathsFromSettings(auto_detect_install=True):
+            self._fsInstallDetectedAtStartup = True
+        else:
+            if settings.FsInstallPath:
+                settings.FsInstallPath = ""
+            self._fsInstallStillMissingAtStartup = True
+
+    def _showStartupFsInfoIfNeeded(self, parent):
+        ico, msg = None, None
+        if self._fsInstallDetectedAtStartup:
+            ico = wx.ICON_INFORMATION
+            msg = _("The Farming Simulator 25 installation folder was found automatically.\n"
+                    "You can change this value later in Preferences, on the Advanced tab.")
+        elif self._fsInstallStillMissingAtStartup:
+            msg = _("The Farming Simulator 25 installation folder could not be found automatically.\n"
+                    "Please set it manually in Preferences, on the Advanced tab.")
+            ico = wx.ICON_WARNING
+        if msg and ico:
+            wx.MessageBox(msg,  _("FS25 Install Folder"), wx.OK | ico, parent)

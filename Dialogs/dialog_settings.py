@@ -1,4 +1,5 @@
-from Core import SettingsManager
+import os
+from Core import SettingsManager, FarmSimHelper
 import wx
 
 _ = wx.GetTranslation
@@ -145,6 +146,7 @@ class SettingsDialog(wx.Dialog):
 
     def _applySettings(self):
         s = SettingsManager()
+        helper = FarmSimHelper()
         iIndex = wx.NOT_FOUND
         if self.optStartType[0].GetValue() is True:
             for i, o in enumerate(self.optDefPos):
@@ -177,6 +179,7 @@ class SettingsDialog(wx.Dialog):
         s.ProhibitI18N = self.chkKeepLang.IsChecked()
         s.FsInstallPath = self.txtGameFolder.GetValue()
         s.FsModsFolder = self.txtModsFolder.GetValue()
+        helper.refreshPathsFromSettings(auto_detect_install=False)
 
         self.btnApply.Disable()
 
@@ -195,7 +198,35 @@ class SettingsDialog(wx.Dialog):
         self.OnSomethingHasChanged(evt)
 
     def OnBrowseGameFolderClicked(self, evt):
-        pass
+        helper = FarmSimHelper()
+        default_path = self.txtGameFolder.GetValue()
+        if not default_path or not os.path.isdir(default_path):
+            default_path = helper.getFsBasePath()
+
+        with wx.DirDialog(
+            self,
+            _("Select Farming Simulator 25 installation folder"),
+            defaultPath=default_path,
+            style=wx.DD_DEFAULT_STYLE | wx.DD_DIR_MUST_EXIST,
+        ) as dir_dialog:
+            if dir_dialog.ShowModal() == wx.ID_CANCEL:
+                return
+
+            selected_path = dir_dialog.GetPath()
+            if not helper.setInstallPath(selected_path):
+                wx.MessageBox(
+                    _(
+                        "The selected folder is not a valid Farming Simulator 25 installation folder."
+                    ),
+                    _("Preferences"),
+                    wx.OK | wx.ICON_ERROR,
+                    self,
+                )
+                return
+
+            self.txtGameFolder.ChangeValue(helper.getFsBasePath())
+            self.txtModsFolder.ChangeValue(helper.getFsModsPath())
+            self.OnSomethingHasChanged(evt)
 
     def OnSomethingHasChanged(self, evt):
         self.btnApply.Enable()
