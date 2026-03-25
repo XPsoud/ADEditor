@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-24 20:13+0100\n"
+"POT-Creation-Date: 2026-03-25 18:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,50 +21,66 @@ msgstr ""
 msgid "New Project"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:100
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:369
 msgid "Reading savegame data from:"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:105
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:374
 msgid "Error: careerSavegame.xml not found"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:115
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:384
 msgid "Error: <mapId> tag not found in XML"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:121
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:389
+msgid "Error: <mapId> is empty in XML"
+msgstr ""
+
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:394
 msgid "Found Map ID:"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:122
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:395
 msgid "Map Title:"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:132
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:405
 msgid "Error: Map not found in game data or mods folder:"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:135
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:408
 msgid "Map found at:"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:138
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:411
 msgid "Extracting map images (this may take a while)..."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:209
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:233
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:830
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:872
 msgid "Found overview:"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:222
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:246
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:834
+msgid "Overview file not found:"
+msgstr ""
+
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:845
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:878
 msgid "Found heightmap:"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:281
-msgid "Overview cropped and resized to 2048x2048"
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:849
+msgid "Heightmap file not found:"
+msgstr ""
+
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:932
+msgid "Overview cropped and resized"
+msgstr ""
+
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:974
+msgid "Heightmap was cropped and resized"
 msgstr ""
 
 #: G:\Dev\_Python\ADEditor\Core\version.py:21
@@ -136,8 +152,8 @@ msgid "First Selected Point (End):"
 msgstr ""
 
 #: G:\Dev\_Python\ADEditor\Dialogs\dialog_check_results.py:16
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:838
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:851
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:852
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:865
 msgid "Check Data"
 msgstr ""
 
@@ -158,38 +174,42 @@ msgstr ""
 msgid "Reference FS25 Savegame:"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:45
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:40
+msgid "Select a valid FS25 Savegame folder"
+msgstr ""
+
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:47
 msgid "Related FS25 map file:"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:54
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:58
 msgid "AutoDrive datas file:"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:67
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:69
 msgid "Savegame read results:"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:93
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:91
 msgid "Select FS25 Savegame folder"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:102
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:100
 #, python-format
 msgid "Valid FS25 savegame folder selected: %s\n"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:105
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:103
 msgid "Analyzing savegame data...\n"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:115
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:113
 msgid ""
 "Analyzing savegame and converting map images...\n"
 "Please wait, this may take a few moments."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:125
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:123
 msgid "Map analysis completed successfully!\n"
 msgstr ""
 
@@ -226,29 +246,29 @@ msgstr ""
 msgid "Invalid Savegame Folder"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:168
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:171
 msgid "Please select a valid savegame and ensure the map is loaded."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:169
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:172
 msgid "Incomplete Data"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:183
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:300
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:186
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:319
 msgid "Save AutoDrive Editor Project"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:208
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:211
 msgid "Project created and saved successfully!"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:208
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:211
 msgid "Success"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:211
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:314
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_new.py:214
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:333
 msgid "Failed to save project file."
 msgstr ""
 
@@ -390,8 +410,8 @@ msgid "Reverse"
 msgstr ""
 
 #: G:\Dev\_Python\ADEditor\Gui\main_frame.py:168
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1113
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1130
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1127
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1144
 msgid "Reverse Route"
 msgstr ""
 
@@ -412,7 +432,7 @@ msgid "Connect 2 waypoints with a curve"
 msgstr ""
 
 #: G:\Dev\_Python\ADEditor\Gui\main_frame.py:171
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:784
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:798
 msgid "Add Marker"
 msgstr ""
 
@@ -421,7 +441,7 @@ msgid "Create Map Marker"
 msgstr ""
 
 #: G:\Dev\_Python\ADEditor\Gui\main_frame.py:172
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:812
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:826
 msgid "Edit Marker"
 msgstr ""
 
@@ -441,67 +461,67 @@ msgstr ""
 msgid "Open settings dialog"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:258
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:299
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:277
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:318
 msgid "AutoDrive Project (*.adproject)|*.adproject|All Files (*.*)|*.*"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:259
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:278
 msgid "Open AutoDrive Editor Project"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:274
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:293
 msgid "File not found:"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:287
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:306
 msgid "Failed to load project file."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:320
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:422
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:838
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:339
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:441
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:852
 msgid "No project loaded."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:320
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:341
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:349
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:358
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:365
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:386
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:408
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:413
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:417
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:339
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:360
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:368
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:377
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:384
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:405
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:427
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:432
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:436
 msgid "Export"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:329
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:439
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:348
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:458
 msgid "Select Farming Simulator savegame folder"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:340
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:450
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:359
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:469
 msgid ""
 "The selected folder is not a valid Farming Simulator savegame.\n"
 "Missing 'careerSavegame.xml'."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:348
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:458
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:367
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:477
 msgid "Failed to read map information from selected savegame."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:357
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:467
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:376
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:486
 msgid ""
 "Failed to read map information from the project's original savegame.\n"
 "Cannot verify map compatibility."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:364
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:474
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:383
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:493
 #, python-brace-format
 msgid ""
 "Map mismatch:\n"
@@ -509,14 +529,14 @@ msgid ""
 "Selected savegame map: {1}"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:383
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:402
 #, python-brace-format
 msgid ""
 "\n"
 "- ... and {0} more issue(s)"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:385
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:404
 #, python-brace-format
 msgid ""
 "Export blocked: invalid network data detected.\n"
@@ -524,11 +544,11 @@ msgid ""
 "{0}"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:408
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:427
 msgid "Failed to export AutoDrive data."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:412
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:431
 #, python-brace-format
 msgid ""
 "AutoDrive data exported successfully.\n"
@@ -536,46 +556,46 @@ msgid ""
 "{0}"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:416
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:435
 #, python-brace-format
 msgid ""
 "Export failed:\n"
 "{0}"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:422
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:429
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:451
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:459
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:468
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:475
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:502
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:506
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:441
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:448
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:470
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:478
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:487
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:494
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:521
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:525
 msgid "Restore"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:428
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:447
 msgid "Original AutoDrive data not found in project or source path."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:482
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:501
 msgid ""
 "Restore original AutoDrive data into this savegame?\n"
 "This will overwrite current AutoDrive_config.xml."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:483
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:502
 msgid "Confirm Restore"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:499
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:518
 #, python-brace-format
 msgid ""
 "Original AutoDrive data restored successfully:\n"
 "{0}"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:501
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:520
 #, python-brace-format
 msgid ""
 "\n"
@@ -583,116 +603,116 @@ msgid ""
 "{0}"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:505
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:524
 #, python-brace-format
 msgid ""
 "Restore failed:\n"
 "{0}"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:515
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:534
 msgid "No network loaded."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:519
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:538
 #, python-brace-format
 msgid "Waypoint key/id mismatch for waypoint {0}."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:524
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:543
 #, python-brace-format
 msgid "Waypoint {0}: outgoing reference to missing waypoint {1}."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:528
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:547
 #, python-brace-format
 msgid "Waypoint {0}->{1}: missing reciprocal incoming reference."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:533
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:552
 #, python-brace-format
 msgid "Waypoint {0}: incoming reference from missing waypoint {1}."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:536
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:555
 #, python-brace-format
 msgid "Waypoint {0}<-{1}: missing reciprocal outgoing reference."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:540
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:559
 #, python-brace-format
 msgid "Marker '{0}' points to missing waypoint {1}."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:550
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:569
 #, python-brace-format
 msgid "File: {0}"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:551
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:570
 #, python-brace-format
 msgid "Totals - Waypoints: {0}, Routes: {1}, Markers: {2}"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:557
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:576
 #, python-brace-format
 msgid "Changes - Waypoints: +{0} / -{1} / ~{2}"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:562
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:581
 #, python-brace-format
 msgid "Changes - Routes: +{0} / -{1}"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:567
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:586
 #, python-brace-format
 msgid "Changes - Markers: +{0} / -{1} / ~{2}"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:572
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:591
 msgid "Changes - baseline unavailable (new file or source read failed)."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:575
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:594
 msgid ""
 "Note: waypoint IDs were renumbered to a dense 1..N range for FS "
 "compatibility."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:578
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:597
 #, python-brace-format
 msgid "Backup: {0}"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:711
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:725
 #, python-brace-format
 msgid "Created route: {0} -> {1}"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:713
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:727
 msgid "Could not create route. Connection might already exist."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:749
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:763
 #, python-brace-format
 msgid "Curve created with {0} intermediate points."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:762
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:776
 msgid "Failed to create curve."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:829
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:843
 msgid "Are you sure you want to delete this marker?"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:830
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:909
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1033
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:844
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:923
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1047
 msgid "Confirm Deletion"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:849
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:863
 #, python-brace-format
 msgid ""
 "No issue detected.\n"
@@ -702,21 +722,21 @@ msgid ""
 "Markers: {2}"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:892
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:906
 msgid "No items selected."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:908
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:922
 #, python-brace-format
 msgid "Delete {0} route(s)?"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:919
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1069
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:933
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1083
 msgid "Failed to delete selected items."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:941
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:955
 #, python-brace-format
 msgid ""
 "{0} waypoint(s) became orphaned after route deletion.\n"
@@ -724,128 +744,128 @@ msgid ""
 "Do you want to delete them?"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:943
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:957
 msgid "Delete Orphan Waypoints"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:954
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1029
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1065
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:968
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1043
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1079
 #, python-brace-format
 msgid "{0} route(s)"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:956
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1022
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1063
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:970
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1036
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1077
 #, python-brace-format
 msgid "{0} waypoint(s)"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:957
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1066
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:971
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1080
 #, python-brace-format
 msgid "Successfully deleted {0}."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:976
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:995
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:990
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1009
 #, python-brace-format
 msgid ""
 "You are about to delete {0} route(s).\n"
 "\n"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:977
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:991
 #, python-brace-format
 msgid "{0} intermediate waypoint(s) are part of these routes.\n"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:981
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:995
 #, python-brace-format
 msgid ""
 "{0} endpoint waypoint(s) will become orphaned and will be deleted.\n"
 "\n"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:983
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:997
 msgid "Do you want to delete the intermediate waypoints as well?"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:985
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:998
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:999
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1012
 msgid "Delete Routes"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:996
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1010
 #, python-brace-format
 msgid ""
 "{0} endpoint waypoint(s) will become orphaned and will be deleted "
 "automatically."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1011
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1025
 #, python-brace-format
 msgid "{0} selected"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1015
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1029
 #, python-brace-format
 msgid "{0} intermediate"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1019
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1033
 #, python-brace-format
 msgid "{0} orphan"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1026
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1040
 #, python-brace-format
 msgid "{0} waypoint(s) ({1})"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1031
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1045
 #, python-brace-format
 msgid "Delete {0}?"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1078
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1092
 msgid "No routes selected."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1079
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1093
 msgid "Swap Direction"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1097
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1111
 #, python-brace-format
 msgid "Swapped direction for {0} route(s)."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1099
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1113
 msgid "Failed to swap route direction."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1111
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1125
 msgid ""
 "The selection contains multiple discontinuous series of segments.\n"
 "Toggling reverse mode can only be done on a single continuous series of "
 "segments."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1125
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1139
 #, python-brace-format
 msgid "Toggled reverse mode for {0} segment(s)."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1129
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1143
 msgid "No regular or reverse segments in selection."
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1149
+#: G:\Dev\_Python\ADEditor\Gui\main_frame.py:1163
 msgid "Click and drag to define zoom area"
 msgstr ""
 
-#: G:\Dev\_Python\ADEditor\Gui\map_canvas.py:576
+#: G:\Dev\_Python\ADEditor\Gui\map_canvas.py:590
 msgid "No map loaded"
 msgstr ""
