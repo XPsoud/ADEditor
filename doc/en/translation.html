@@ -13,31 +13,25 @@
 
     <h2>1. GUI Translation (Interface)</h2>
     <ul>
-        <li><b>Create Folder</b>: Create a new 2-letter folder (the language code, e.g., <code>de</code>,
-            <code>es</code>, <code>it</code>) in the <code>langs/</code> directory.</li>
-        <li><b>Prepare PO File</b>: Copy the file <code>langs/adeditor.pot</code> into your new folder and rename it to
-            <code>adeditor.po</code>.</li>
-        <li><b>Translate</b>: Open this <code>adeditor.po</code> file with a translation software like <a
-                href="https://poedit.net/" target="_blank">Poedit</a>.</li>
-        <li><b>Edit Headers</b>: Fill in the project name, language, and your name in the catalog headers.</li>
-        <li><b>Save</b>: As you save in Poedit, it will automatically generate a <code>.mo</code> file which the
-            application uses.</li>
+        <li><b>Create Folder</b>: Create a new 2-letter folder (language code, for example <code>de</code>, <code>es</code>, or <code>it</code>) inside the <code>langs/</code> directory.</li>
+        <li><b>Prepare PO File</b>: Copy <code>langs/adeditor.pot</code> into your new folder and rename it to <code>adeditor.po</code>.</li>
+        <li><b>Translate</b>: Open this <code>adeditor.po</code> file with a translation tool such as <a href="https://poedit.net/" target="_blank">Poedit</a>.</li>
+        <li><b>Edit Headers</b>: Fill in the project name, language, and translator information in the catalog headers.</li>
+        <li><b>Save</b>: When you save in Poedit, a <code>.mo</code> file will be generated automatically for use by the application.</li>
     </ul>
 
     <h2>2. Documentation Translation (Help)</h2>
     <p>To provide a complete translation, you should also translate the help files:</p>
     <ul>
-        <li><b>Create Doc Folder</b>: Create a new folder with the same 2-letter code in the <code>doc/</code>
-            directory.</li>
+        <li><b>Create Doc Folder</b>: Create a new folder with the same 2-letter code inside the <code>doc/</code> directory.</li>
         <li><b>Copy Base</b>: Copy all files from <code>doc/en/</code> into your new folder.</li>
-        <li><b>Translate</b>: Translate the content of the HTML files while keeping the original file names and
-            structure.</li>
-        <li><b>Update Project</b>: Ensure the <code>.hhc</code> and <code>.hhk</code> files are updated with the
-            translated titles.</li>
+        <li><b>Translate</b>: Translate the HTML content while keeping the original file names and overall structure.</li>
+        <li><b>Update Project</b>: Ensure the <code>.hhc</code> and <code>.hhk</code> files are updated with the translated titles.</li>
+        <li><b>Windows Help</b>: If you target Windows, also check the <code>.hhp</code> project so the CHM help book metadata remains correct.</li>
     </ul>
 
-    <p>The build script <code>Tools/BuildHelpFiles.py</code> will automatically detect your new folder and create the
-        help archive for the application.</p>
+    <p>The build script <code>Tools/BuildHelpFiles.py</code> automatically detects your new folder and generates the application help files:
+        <code>.zip</code> archives for all platforms and <code>.chm</code> files on Windows when the HTML Help compiler is available.</p>
 
     <p class="back-link"><a href="index.html">Back to Home</a></p>
 </body>

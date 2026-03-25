@@ -25,43 +25,57 @@
 <body>
     <h1>&Agrave; propos de AutoDrive Editor</h1>
     <h2>Version</h2>
-    <p>AutoDrive Editor (v1.2.0) &copy; X.P. 2026</p>
-    <h2>Crédits et Remerciements</h2>
+    <p>AutoDrive Editor (v1.3.0) &copy; X.P. 2026</p>
+
+    <h2>Cr&eacute;dits et Remerciements</h2>
     <ul>
         <li><b>wxWidgets et wxPython</b> : Pour la puissance du framework graphique multiplateforme.</li>
-        <li><b>L'équipe AutoDrive</b> : Pour l'incroyable mod Farming Simulator et l'inspiration de l'éditeur original.
-        </li>
-        <li><b>Vaclav Slavik</b> : Pour <a href="https://poedit.net/" target="_blank">Poedit</a>, l'indispensable
-            logiciel d'aide à la traduction.</li>
-        <li><b>Antigravity / GitHub Copilot / Codex (IA)</b> : Pour l'assistance au développement et à la documentation
-            de ce logiciel.</li>
+        <li><b>L'&eacute;quipe AutoDrive</b> : Pour le mod Farming Simulator et l'inspiration issue de l'&eacute;diteur Java d'origine.</li>
+        <li><b>Vaclav Slavik</b> : Pour <a href="https://poedit.net/" target="_blank">Poedit</a>, l'outil indispensable pour la traduction.</li>
+        <li><b>Contributeurs et testeurs</b> : Pour les retours, signalements de bugs, mises &agrave; jour de traduction et am&eacute;liorations du flux de travail.</li>
     </ul>
-    <h2>Changelog</h2>
+
+    <h2>Historique des versions</h2>
+
+    <h3>v1.3.0 (25/03/2026)</h3>
+    <ul>
+        <li><b>Fichiers d'aide Windows</b> : Sous Windows, l'aide utilise d&eacute;sormais les fichiers <code>.chm</code> quand ils sont disponibles, avec repli sur les archives <code>.zip</code>.</li>
+        <li><b>D&eacute;tection am&eacute;lior&eacute;e de l'installation FS25</b> : Meilleure d&eacute;tection et meilleure r&eacute;utilisation du dossier d'installation et du dossier des mods de Farming Simulator 25.</li>
+        <li><b>D&eacute;tection am&eacute;lior&eacute;e des donn&eacute;es de carte</b> : Meilleure prise en charge des grandes cartes ainsi que de l'extraction d'images pour les cartes zipp&eacute;es, d&eacute;compress&eacute;es et du jeu de base.</li>
+        <li><b>Support des dossiers de mods personnalis&eacute;s</b> : L'&eacute;diteur g&egrave;re maintenant les dossiers de mods personnalis&eacute;s d&eacute;finis dans <code>gameSettings.xml</code>.</li>
+        <li><b>Information au d&eacute;marrage</b> : L'application informe d&eacute;sormais l'utilisateur lorsque le dossier d'installation FS25 a &eacute;t&eacute; d&eacute;tect&eacute; automatiquement ou doit encore &ecirc;tre configur&eacute;.</li>
+    </ul>
+
+    <h3>v1.2.0 (22/03/2026)</h3>
+    <ul>
+        <li><b>Chemins de projet avec macros</b> : Les fichiers projet peuvent utiliser des macros pour les chemins utilisateur et d'installation afin d'am&eacute;liorer la portabilit&eacute;.</li>
+        <li><b>Gestion am&eacute;lior&eacute;e des chemins FS25</b> : Meilleure r&eacute;utilisation des chemins connus de l'installation de Farming Simulator.</li>
+        <li><b>M&eacute;morisation de l'&eacute;tat de la fen&ecirc;tre</b> : Correction de la sauvegarde de la taille et de la position de la fen&ecirc;tre principale.</li>
+        <li><b>Correction d'&eacute;dition des waypoints</b> : L'ordre des waypoints s&eacute;lectionn&eacute;s est maintenant respect&eacute; lors de la cr&eacute;ation d'un nouveau segment.</li>
+        <li><b>Am&eacute;liorations du packaging</b> : Les scripts de build et de packaging ont &eacute;t&eacute; mis &agrave; jour et am&eacute;lior&eacute;s.</li>
+    </ul>
+
     <h3>v1.1.0 (15/03/2026)</h3>
     <ul>
-        <li><b>Surbrillance des éléments survolés</b> : Survol des waypoints ou des segments change leur couleur</li>
-        <li><b>Aide intégrée</b> : Documentation complète intégrée directement dans l'application</li>
-        <li><b>Navigation Avancée</b> : Support de la sélection de chemin (Shift+LMB) et sélection rectangulaire des
-            routes</li>
-        <li><b>Zoom Amélioré</b> : Nouveau mouvement vertical Ctrl+RMB pour un zoom de précision</li>
-        <li><b>Ajustements UI</b> : Meilleur retour d'interaction et optimisations de l'interface</li>
-        <li><b>Corrections de bugs</b> : Diverses améliorations et stabilisations</li>
+        <li><b>Surbrillance des &eacute;l&eacute;ments survol&eacute;s</b> : Le survol d'un waypoint ou d'un segment met maintenant en &eacute;vidence les &eacute;l&eacute;ments li&eacute;s pour un meilleur confort d'&eacute;dition.</li>
+        <li><b>Outil de cr&eacute;ation de courbes</b> : Ajout d'un utilitaire de cr&eacute;ation de courbes de B&eacute;zier avec tangence ajustable.</li>
+        <li><b>Validation am&eacute;lior&eacute;e</b> : Ajout de la bo&icirc;te de dialogue interactive "Check Data" avec prise en charge de "Jump to Error".</li>
+        <li><b>Support du mode marche arri&egrave;re FS25</b> : Ajout de la prise en charge des segments en marche arri&egrave;re selon les conventions du jeu.</li>
+        <li><b>Package portable</b> : Ajout d'un package portable pr&ecirc;t &agrave; l'emploi stockant ses r&eacute;glages dans son propre dossier.</li>
     </ul>
+
     <h3>v1.0.0 (23/02/2026)</h3>
     <ul>
-        <li><b>Éditeur de Trajets Visuel</b> : Affichez et modifiez les trajets AutoDrive directement sur la vue
-            d'ensemble de la carte</li>
-        <li><b>Support DDS</b> : Lecteur natif d'images DDS (aucune dépendance externe)</li>
-        <li><b>Intégration de Heightmap</b> : Calcul automatique de l'altitude à partir des données de la carte des
-            hauteurs</li>
-        <li><b>Gestion de Projet</b> : Sauvegardez et chargez des projets incluant toutes les données de la carte</li>
-        <li><b>Édition Non-Destructive</b> : Les fichiers de sauvegarde originaux restent intacts jusqu'à l'exportation
-            explicite</li>
-        <li><b>Zoom et Déplacement</b> : Navigation fluide avec zoom à la molette et déplacement par glissement</li>
-        <li><b>Validation de Trajet</b> : Détection automatique des connexions invalides et des problèmes de réseau
-        </li>
+        <li><b>&Eacute;diteur de trajets visuel</b> : Affichez et modifiez les trajets AutoDrive directement sur la vue d'ensemble de la carte.</li>
+        <li><b>Support DDS</b> : Lecteur natif d'images DDS sans d&eacute;pendance externe.</li>
+        <li><b>Int&eacute;gration de la heightmap</b> : Calcul automatique de l'altitude &agrave; partir de la carte des hauteurs.</li>
+        <li><b>Gestion de projet</b> : Sauvegardez et chargez des projets avec toutes les donn&eacute;es de carte n&eacute;cessaires.</li>
+        <li><b>&Eacute;dition non destructive</b> : Les fichiers de sauvegarde d'origine restent intacts jusqu'&agrave; l'export explicite.</li>
+        <li><b>Outils de navigation</b> : Zoom et d&eacute;placement fluides avec prise en charge de la molette.</li>
+        <li><b>Validation des trajets</b> : D&eacute;tection automatique des connexions invalides et des probl&egrave;mes de r&eacute;seau.</li>
     </ul>
-    <p><a href="index.html">Retour à l'accueil</a></p>
+
+    <p><a href="index.html">Retour &agrave; l'accueil</a></p>
 </body>
 
 </html>

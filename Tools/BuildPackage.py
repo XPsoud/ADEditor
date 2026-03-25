@@ -26,17 +26,20 @@ def BuildPackage():
         'setuptools', 'unittest', 'urllib'
         ]
     myIncludes = []
-    # Automatically add language files (.mo) and help archives (.zip) from the 'langs' directory
+    # Automatically add language files (.mo) and help files (.zip and .chm) from the 'langs' directory
     langs_dir = Path('langs')
     if langs_dir.exists():
         # Find all .mo files recursively
         for mo_file in langs_dir.rglob('*.mo'):
             rel_path = mo_file.as_posix()
             myIncludes.append((rel_path, rel_path))
-        
-        # Find all Help-ADEditor-*.zip files in the langs root
+
+        # Find all Help-ADEditor-*.zip and Help-ADEditor-*.chm files in the langs root
         for zip_file in langs_dir.glob('Help-ADEditor-*.zip'):
             rel_path = zip_file.as_posix()
+            myIncludes.append((rel_path, rel_path))
+        for chm_file in langs_dir.glob('Help-ADEditor-*.chm'):
+            rel_path = chm_file.as_posix()
             myIncludes.append((rel_path, rel_path))
 
     build_exe_options = {
@@ -66,7 +69,7 @@ def BuildPackage():
                 copyright = appVers.getCopyright(),
                 target_name = f'{appVers.getAppName()}.exe'
                 )])
-    
+
     # Create the "architecture" file in the output folder
     with open(os.path.join(build_exe_options['build_exe'], "architecture"), "w") as f:
         f.write(f"ARCHITECTURE = {archi}\n")
@@ -83,7 +86,7 @@ def BuildPackage():
             sevenZip = Path(os.environ.get("ProgramW6432")) / '7-Zip' / '7z.exe'
             if not sevenZip.exists():
                 sevenZip = None
-    
+
     archName = sName +"_Python-" + pyVersion + '_Win' + archi + ('.7z' if sevenZip is not None else '.zip')
 
     source_dir = Path(__file__).parent.parent / build_exe_options['build_exe']
@@ -101,11 +104,11 @@ def BuildPackage():
                     if file_path.is_file():
                         # arcname permet de garder la structure relative sans le dossier parent
                         zipf.write(file_path, arcname=file_path.relative_to(source_dir))
-    
+
     # Now, prepare the package for the "portable" version by creating a minimal settings file
     with open(source_dir / 'settings.xml', 'w') as f:
         f.write("<?xml version='1.0' encoding='UTF-8'?><Settings-file Version='1.0'></Settings-file>")
-    
+
     archName = sName +"_Python-" + pyVersion + '_Win' + archi + '_Portable' + ('.7z' if sevenZip is not None else '.zip')
     print(f"Creating archive {archName} from {source_dir}")
     if sevenZip:

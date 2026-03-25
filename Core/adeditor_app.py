@@ -1,4 +1,5 @@
 import os
+import sys
 import wx
 from Core import SettingsManager, AppVersion, FarmSimHelper
 from Gui import MainFrame
@@ -34,17 +35,14 @@ class ADEditorApp(wx.App):
         self._initializeFsPathsAtStartup()
 
         frm = MainFrame()
+        sHelpFile = self._findHelpFile(sLngSHort)
+        frm._hlpController = self._createHelpController(sHelpFile)
 
         self.hlpProvider = wx.HelpControllerHelpProvider()
         wx.HelpProvider.Set(self.hlpProvider)
         self.hlpProvider.SetHelpController(frm._hlpController)
 
-        # Enable reading help from zip files
-        wx.FileSystem.AddHandler(wx.ArchiveFSHandler())
-
-        sHelpFile = os.path.join("./langs",  f"Help-ADEditor-{sLngSHort}.zip")
-        if not os.path.isfile(sHelpFile):
-            sHelpFile = os.path.join("./langs",  f"Help-ADEditor-en.zip")
+        print(f"Using help file: {sHelpFile}")
 
         if not frm._hlpController.Initialize(sHelpFile):
             print(f"Warning: Unable to initialize help with {sHelpFile}")
@@ -101,3 +99,28 @@ class ADEditorApp(wx.App):
             ico = wx.ICON_WARNING
         if msg and ico:
             wx.MessageBox(msg,  _("FS25 Install Folder"), wx.OK | ico, parent)
+
+    def _findHelpFile(self, lang_short):
+        candidates = []
+
+        if sys.platform.startswith("win"):
+            candidates.append(os.path.join("./langs", f"Help-ADEditor-{lang_short}.chm"))
+            if lang_short != "en":
+                candidates.append(os.path.join("./langs", "Help-ADEditor-en.chm"))
+
+        candidates.append(os.path.join("./langs", f"Help-ADEditor-{lang_short}.zip"))
+        if lang_short != "en":
+            candidates.append(os.path.join("./langs", "Help-ADEditor-en.zip"))
+
+        for candidate in candidates:
+            if os.path.isfile(candidate):
+                return candidate
+
+        return candidates[-1]
+
+    def _createHelpController(self, help_file):
+        if help_file.lower().endswith(".chm") and sys.platform.startswith("win") and hasattr(wx, "HelpController"):
+            return wx.HelpController()
+
+        wx.FileSystem.AddHandler(wx.ArchiveFSHandler())
+        return wx.html.HtmlHelpController()

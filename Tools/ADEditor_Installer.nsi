@@ -100,7 +100,8 @@ Section "Install" id0
   SetOutPath "$INSTDIR\langs"
   File /r "..\build\ADEditor\langs\*.mo"
   File /r "..\build\ADEditor\langs\Help-ADEditor-*.zip"
-  
+  File /r "..\build\ADEditor\langs\Help-ADEditor-*.chm"
+
   SetOutPath "$INSTDIR"
   ; Copy main executable
   File "..\build\ADEditor\AutoDriveEditor.exe"
@@ -141,7 +142,7 @@ Section "Uninstall"
   ; Remove shortcuts
   Delete "$DESKTOP\${PRODUCT_NAME}.lnk"
   RMDir /r "$SMPROGRAMS\${PRODUCT_NAME}"
-  
+
   ; Remove all installed files
   RMDir /r "$INSTDIR\lib"
   RMDir /r "$INSTDIR\langs"
@@ -149,7 +150,7 @@ Section "Uninstall"
   Delete "$INSTDIR\python*.dll"
   Delete "$INSTDIR\frozen_application_license.txt"
   Delete "$INSTDIR\Uninstall.exe"
-  
+
   ; Remove installation directory if empty
   RMDir "$INSTDIR"
 

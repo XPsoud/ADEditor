@@ -9,36 +9,31 @@
 
 <body>
     <h1>Traduire l'Application</h1>
-    <p>Vous pouvez aider à traduire AutoDrive Editor dans une nouvelle langue en suivant ces quelques étapes.</p>
+    <p>Vous pouvez aider &agrave; traduire AutoDrive Editor dans une nouvelle langue en suivant ces quelques &eacute;tapes.</p>
 
     <h2>1. Traduction de l'Interface (GUI)</h2>
     <ul>
-        <li><b>Création du dossier</b> : Créez un nouveau dossier de 2 lettres (le code langue, ex: <code>de</code>,
-            <code>es</code>, <code>it</code>) dans le dossier <code>langs/</code>.</li>
-        <li><b>Préparation du fichier PO</b> : Copiez le fichier <code>langs/adeditor.pot</code> dans ce nouveau dossier
-            et renommez-le en <code>adeditor.po</code>.</li>
-        <li><b>Traduction</b> : Éditez les en-têtes du fichier et mettez à jour les traductions en utilisant un logiciel
-            comme <a href="https://poedit.net/" target="_blank">Poedit</a>.</li>
-        <li><b>Enregistrement</b> : En enregistrant avec Poedit, un fichier <code>.mo</code> sera automatiquement
-            généré, c'est celui-ci qui est utilisé par l'application.</li>
+        <li><b>Cr&eacute;ation du dossier</b> : Cr&eacute;ez un nouveau dossier de 2 lettres (code langue, par exemple <code>de</code>, <code>es</code> ou <code>it</code>) dans le dossier <code>langs/</code>.</li>
+        <li><b>Pr&eacute;paration du fichier PO</b> : Copiez le fichier <code>langs/adeditor.pot</code> dans ce nouveau dossier et renommez-le en <code>adeditor.po</code>.</li>
+        <li><b>Traduction</b> : Ouvrez ce fichier <code>adeditor.po</code> avec un logiciel de traduction comme <a href="https://poedit.net/" target="_blank">Poedit</a>.</li>
+        <li><b>&Eacute;dition des en-t&ecirc;tes</b> : Renseignez le nom du projet, la langue et les informations du traducteur dans les en-t&ecirc;tes du catalogue.</li>
+        <li><b>Enregistrement</b> : En enregistrant avec Poedit, un fichier <code>.mo</code> sera g&eacute;n&eacute;r&eacute; automatiquement pour l'application.</li>
     </ul>
 
     <h2>2. Traduction de la Documentation (Aide)</h2>
-    <p>Pour une traduction complète, vous devriez également traduire les fichiers d'aide :</p>
+    <p>Pour fournir une traduction compl&egrave;te, vous devez &eacute;galement traduire les fichiers d'aide :</p>
     <ul>
-        <li><b>Dossier Doc</b> : Créez un nouveau dossier avec le même code de 2 lettres dans le dossier
-            <code>doc/</code>.</li>
+        <li><b>Dossier de documentation</b> : Cr&eacute;ez un nouveau dossier avec le m&ecirc;me code de 2 lettres dans le dossier <code>doc/</code>.</li>
         <li><b>Copie de base</b> : Copiez-y tous les fichiers du dossier <code>doc/en/</code>.</li>
-        <li><b>Traduction</b> : Traduisez le contenu des fichiers HTML en conservant les noms de fichiers et la
-            structure d'origine.</li>
-        <li><b>Mise à jour projet</b> : Assurez-vous que les fichiers <code>.hhc</code> et <code>.hhk</code> sont mis à
-            jour avec les titres traduits.</li>
+        <li><b>Traduction</b> : Traduisez le contenu HTML en conservant les noms de fichiers et la structure g&eacute;n&eacute;rale.</li>
+        <li><b>Mise &agrave; jour du projet</b> : Assurez-vous que les fichiers <code>.hhc</code> et <code>.hhk</code> contiennent bien les titres traduits.</li>
+        <li><b>Aide Windows</b> : Si vous ciblez Windows, v&eacute;rifiez aussi le projet <code>.hhp</code> afin que les m&eacute;tadonn&eacute;es du fichier CHM restent correctes.</li>
     </ul>
 
-    <p>Le script <code>Tools/BuildHelpFiles.py</code> détectera automatiquement votre nouveau dossier et créera
-        l'archive d'aide pour l'application.</p>
+    <p>Le script <code>Tools/BuildHelpFiles.py</code> d&eacute;tecte automatiquement votre nouveau dossier et g&eacute;n&egrave;re les fichiers d'aide de l'application :
+        archives <code>.zip</code> pour toutes les plateformes et fichiers <code>.chm</code> sous Windows lorsque le compilateur HTML Help est disponible.</p>
 
-    <p class="back-link"><a href="index.html">Retour à l'accueil</a></p>
+    <p class="back-link"><a href="index.html">Retour &agrave; l'accueil</a></p>
 </body>
 
 </html>

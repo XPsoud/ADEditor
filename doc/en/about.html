@@ -25,36 +25,56 @@
 <body>
     <h1>About AutoDrive Editor</h1>
     <h2>Version</h2>
-    <p>AutoDrive Editor (v1.2.0) &copy; X.P. 2026</p>
-    <h2>Credits & Acknowledgements</h2>
+    <p>AutoDrive Editor (v1.3.0) &copy; X.P. 2026</p>
+
+    <h2>Credits &amp; Acknowledgements</h2>
     <ul>
-        <li><b>wxWidgets & wxPython</b>: For the powerful cross-platform GUI framework.</li>
-        <li><b>AutoDrive Team</b>: For the amazing Farming Simulator mod and the original Java editor inspiration.</li>
-        <li><b>Vaclav Slavik</b>: For <a href="https://poedit.net/" target="_blank">Poedit</a>, the essential
-            translation tool.</li>
-        <li><b>Antigravity / GitHub Copilot / Codex (AI)</b>: For the assistance in developing and documenting this
-            software.</li>
+        <li><b>wxWidgets &amp; wxPython</b>: For the powerful cross-platform GUI framework.</li>
+        <li><b>AutoDrive Team</b>: For the Farming Simulator mod and the inspiration from the original Java editor.</li>
+        <li><b>Vaclav Slavik</b>: For <a href="https://poedit.net/" target="_blank">Poedit</a>, the essential translation tool.</li>
+        <li><b>Contributors and testers</b>: For feedback, bug reports, translation updates, and workflow improvements.</li>
     </ul>
+
     <h2>Changelog</h2>
+
+    <h3>v1.3.0 (2026/03/25)</h3>
+    <ul>
+        <li><b>Windows Help Files</b>: On Windows, help now uses <code>.chm</code> files when available, with fallback to <code>.zip</code> help archives.</li>
+        <li><b>Improved FS25 Installation Detection</b>: Better detection and reuse of the Farming Simulator 25 install folder and mods folder.</li>
+        <li><b>Improved Map Data Detection</b>: Better support for larger maps and for zipped, unpacked, and base-game map image extraction.</li>
+        <li><b>Custom Mods Folder Support</b>: The editor now handles custom mods folders defined in <code>gameSettings.xml</code>.</li>
+        <li><b>Startup Guidance</b>: The application now informs the user when the FS25 install folder is auto-detected or still needs to be configured.</li>
+    </ul>
+
+    <h3>v1.2.0 (2026/03/22)</h3>
+    <ul>
+        <li><b>Macro-Based Project Paths</b>: Project files can use macros for user and installation paths to improve portability.</li>
+        <li><b>Improved FS25 Path Handling</b>: Better reuse of known Farming Simulator installation paths.</li>
+        <li><b>Window State Persistence</b>: Fixed saving of the main window size and position.</li>
+        <li><b>Waypoint Editing Fix</b>: The selected waypoint order is now respected when creating a new segment.</li>
+        <li><b>Packaging Improvements</b>: Build and packaging scripts were refreshed and improved.</li>
+    </ul>
+
     <h3>v1.1.0 (2026/03/15)</h3>
     <ul>
-        <li><b>Hovered items highlighting</b>: Hovering waypoints or segments change their color</li>
-        <li><b>Integrated Help</b>: Documentation integrated directly into the application</li>
-        <li><b>Advanced Navigation</b>: Support for Shift+LMB path selection and rectangular selection for routes</li>
-        <li><b>Enhanced Zoom</b>: New Ctrl+RMB vertical movement for precision zooming</li>
-        <li><b>UI Refinements</b>: Better interaction feedback and layout optimizations</li>
-        <li><b>Bug Fixes</b>: Various improvements and stabilization</li>
+        <li><b>Hovered Items Highlighting</b>: Hovering a waypoint or route segment now highlights related items for clearer editing feedback.</li>
+        <li><b>Curve Creation Tool</b>: Added a utility for creating smooth Bezier curves with adjustable tangency.</li>
+        <li><b>Enhanced Validation</b>: Added the interactive "Check Data" dialog with "Jump to Error" support.</li>
+        <li><b>FS25 Reverse Mode Support</b>: Added support for reverse-driving segments aligned with game data conventions.</li>
+        <li><b>Portable Package</b>: Added a ready-to-use portable package storing its settings in its own folder.</li>
     </ul>
+
     <h3>v1.0.0 (2026/02/23)</h3>
     <ul>
-        <li><b>Visual Route Editor</b>: Display and edit AutoDrive routes directly on the map overview</li>
-        <li><b>DDS Support</b>: Native DDS image reader (no external dependencies)</li>
-        <li><b>Heightmap Integration</b>: Automatic altitude calculation from heightmap data</li>
-        <li><b>Project Management</b>: Save/load projects with all map data included</li>
-        <li><b>Non-Destructive Editing</b>: Original savegame files remain untouched until explicit export</li>
-        <li><b>Zoom & Pan</b>: Smooth navigation with mouse wheel zoom and drag-to-pan</li>
-        <li><b>Route Validation</b>: Automatic detection of invalid connections and network issues</li>
+        <li><b>Visual Route Editor</b>: Display and edit AutoDrive routes directly on the map overview.</li>
+        <li><b>DDS Support</b>: Native DDS image reader with no external dependencies.</li>
+        <li><b>Heightmap Integration</b>: Automatic altitude calculation from heightmap data.</li>
+        <li><b>Project Management</b>: Save and load projects with all map data included.</li>
+        <li><b>Non-Destructive Editing</b>: Original savegame files remain untouched until explicit export.</li>
+        <li><b>Navigation Tools</b>: Smooth zoom and pan controls with mouse wheel support.</li>
+        <li><b>Route Validation</b>: Automatic detection of invalid connections and network issues.</li>
     </ul>
+
     <p><a href="index.html">Back to Home</a></p>
 </body>
 

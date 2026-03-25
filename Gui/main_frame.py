@@ -18,7 +18,7 @@ class MainFrame(wx.Frame):
         self._optMngr = SettingsManager()
         self._dataMngr = DatasManager()
 
-        self._hlpController = wx.html.HtmlHelpController()
+        self._hlpController = None
 
         self._fileHistory = wx.FileHistory()
 
