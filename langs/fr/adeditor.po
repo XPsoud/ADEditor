@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ADEditor software\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-25 19:24+0100\n"
-"PO-Revision-Date: 2026-03-25 19:25+0100\n"
+"POT-Creation-Date: 2026-03-25 22:06+0100\n"
+"PO-Revision-Date: 2026-03-25 22:06+0100\n"
 "Last-Translator: Xaviou <x.psoud@gmail.com>\n"
 "Language-Team: \n"
 "Language: fr\n"
@@ -23,71 +23,95 @@ msgstr ""
 "X-Poedit-SearchPathExcluded-1: Tools\n"
 "X-Poedit-SearchPathExcluded-2: .git\n"
 
-#: G:\Dev\_Python\ADEditor\Core\datas_manager.py:66
+#: G:\Dev\_Python\ADEditor\Core\adeditor_app.py:96
+msgid ""
+"The Farming Simulator 25 installation folder was found automatically.\n"
+"You can change this value later in Preferences, on the Advanced tab."
+msgstr ""
+"Le dossier d'installation de Farming Simulator 25 a été trouvé "
+"automatiquement.\n"
+"Vous pouvez modifier cette valeur ultérieurement dans les préférences, sous "
+"l'onglet Avancé."
+
+#: G:\Dev\_Python\ADEditor\Core\adeditor_app.py:99
+msgid ""
+"The Farming Simulator 25 installation folder could not be found "
+"automatically.\n"
+"Please set it manually in Preferences, on the Advanced tab."
+msgstr ""
+"Le dossier d'installation de Farming Simulator 25 n'a pas pu être trouvé "
+"automatiquement.\n"
+"Veuillez le définir manuellement dans les préférences, sous l'onglet Avancé."
+
+#: G:\Dev\_Python\ADEditor\Core\adeditor_app.py:103
+msgid "FS25 Install Folder"
+msgstr "Dossier d'installation FS25"
+
+#: G:\Dev\_Python\ADEditor\Core\datas_manager.py:67
 msgid "New Project"
 msgstr "Nouveau projet"
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:369
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:416
 msgid "Reading savegame data from:"
 msgstr "Lecture des données de sauvegarde depuis :"
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:374
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:421
 msgid "Error: careerSavegame.xml not found"
 msgstr "Erreur : careerSavegame.xml introuvable"
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:384
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:431
 msgid "Error: <mapId> tag not found in XML"
 msgstr "Erreur : balise <mapId> introuvable dans le XML"
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:389
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:436
 msgid "Error: <mapId> is empty in XML"
 msgstr "Erreur : le champ « <mapId> » est vide dans le fichier XML"
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:394
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:441
 msgid "Found Map ID:"
 msgstr "ID de la carte trouvée :"
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:395
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:442
 msgid "Map Title:"
 msgstr "Titre de la carte :"
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:405
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:452
 msgid "Error: Map not found in game data or mods folder:"
 msgstr ""
 "Erreur : carte introuvable dans les données du jeu ou le dossier des mods :"
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:408
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:455
 msgid "Map found at:"
 msgstr "Carte trouvée à l'adresse :"
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:411
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:458
 msgid "Extracting map images (this may take a while)..."
 msgstr ""
 "Extraction des images de la carte (cela peut prendre un certain temps)..."
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:830
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:872
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:877
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:919
 msgid "Found overview:"
 msgstr "Aperçu trouvé :"
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:834
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:881
 msgid "Overview file not found:"
 msgstr "Fichier d'aperçu non trouvé :"
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:845
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:878
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:892
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:925
 msgid "Found heightmap:"
 msgstr "Carte d'altitude trouvée :"
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:849
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:896
 msgid "Heightmap file not found:"
 msgstr "Fichier de carte d'altitude non trouvé :"
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:932
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:979
 msgid "Overview cropped and resized"
 msgstr "Aperçu recadré et redimensionné"
 
-#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:974
+#: G:\Dev\_Python\ADEditor\Core\farmsim_helper.py:1021
 msgid "Heightmap was cropped and resized"
 msgstr "La carte d'altitude a été recadrée et redimensionnée"
 
@@ -288,85 +312,96 @@ msgstr "Succès"
 msgid "Failed to save project file."
 msgstr "Échec de l'enregistrement du fichier de projet."
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:24
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:25
 msgid "Position of the main window:"
 msgstr "Position de la fenêtre principale :"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:26
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:27
 msgid "Position of the main window at application startup:"
 msgstr "Position de la fenêtre principale au démarrage de l'application :"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:30
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:31
 msgid "Predefined position"
 msgstr "Position prédéfinie"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:32
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:33
 msgid "Last registered position"
 msgstr "Dernière position enregistrée"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:36
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:37
 msgid "Predefined positions:"
 msgstr "Positions prédéfinies :"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:41
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:42
 msgid "Top-Left"
 msgstr "Haut-Gauche"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:41
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:42
 msgid "Top-Center"
 msgstr "Centre-Haut"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:41
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:42
 msgid "Top-Right"
 msgstr "Haut-Droit"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:41
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:42
 msgid "Middle-Left"
 msgstr "Milieu-Gauche"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:41
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:42
 msgid "Center-Screen"
 msgstr "Centre-Écran"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:41
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:42
 msgid "Middle-Right"
 msgstr "Milieu-Droit"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:41
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:42
 msgid "Bottom-Left"
 msgstr "Bas-Gauche"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:41
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:42
 msgid "Bottom-Center"
 msgstr "Centre-Bas"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:41
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:42
 msgid "Bottom-Right"
 msgstr "Bas-Droit"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:55
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:56
 msgid "Misc:"
 msgstr "Divers :"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:57
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:58
 msgid "Allow only one instance of the application"
 msgstr "N'autoriser qu'une seule instance de l'application"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:59
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:60
 msgid "Keep the interface language in English (restart needed)"
 msgstr "Conserver l'interface en anglais (redémarrage nécessaire)"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:70
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:71
 msgid "Farming Simulator:"
 msgstr "Farming Simulator :"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:72
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:73
 msgid "Game's install main folder:"
 msgstr "Dossier principal d'installation du jeu :"
 
-#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:80
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:81
 msgid "Mods folder:"
 msgstr "Dossier des mods :"
+
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:208
+msgid "Select Farming Simulator 25 installation folder"
+msgstr "Sélectionnez le dossier d'installation de Farming Simulator"
+
+#: G:\Dev\_Python\ADEditor\Dialogs\dialog_settings.py:219
+msgid ""
+"The selected folder is not a valid Farming Simulator 25 installation folder."
+msgstr ""
+"Le dossier sélectionné n'est pas un dossier d'installation Farming Simulator "
+"25 valide."
 
 #: G:\Dev\_Python\ADEditor\Gui\main_frame.py:115
 msgid "Export to FS Savegame"
